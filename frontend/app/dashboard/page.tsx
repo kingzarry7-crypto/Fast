@@ -123,7 +123,7 @@ export default function DashboardPage() {
               </button>
               {exploreOpen && <>
                 <button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close Explore menu" onClick={() => setExploreOpen(false)} />
-                <section className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,390px)] max-h-[78vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1019] p-3 shadow-2xl shadow-black/50">
+                <section className="absolute right-0 left-auto top-full z-50 mt-2 w-[min(calc(100vw-24px),390px)] max-w-[calc(100vw-24px)] max-h-[min(78dvh,720px)] overflow-x-hidden overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1019] p-3 shadow-2xl shadow-black/50">
                   <div className="px-2 pb-3 pt-1">
                     <div className="text-sm font-semibold text-white">Explore King Zarry</div>
                     <p className="mt-1 text-xs leading-relaxed text-zinc-500">Your tools and workspace, kept out of the way until you need them.</p>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="mx-2 my-3 border-t border-white/[0.08]" />
                   <div className="px-2 pb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">Quick controls</div>
-                  <div className="flex flex-wrap items-center gap-2 px-1 pb-1">
+                  <div className="grid min-w-0 grid-cols-2 gap-2 px-1 pb-1 min-[520px]:grid-cols-3 [&>*]:min-w-0 [&>*]:max-w-full [&_button]:w-full [&_button]:justify-center">
                     <WorkPanel />
                     <ConnectionsPanel />
                     <PluginsPanel />

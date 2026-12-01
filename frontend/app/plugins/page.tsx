@@ -85,8 +85,8 @@ export default function PluginsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-full bg-[#05080f] p-4 text-white sm:p-6 lg:p-10">
-        <div className="mx-auto max-w-5xl space-y-6">
+      <div className="min-h-full w-full min-w-0 max-w-full overflow-x-clip bg-[#05080f] px-3 py-4 text-white sm:px-6 sm:py-6 lg:px-10 lg:py-10">
+        <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono-tech text-[10px] tracking-[0.35em] text-cyan-400/55">KING ZARRY AI · EXTENSIONS</p>
