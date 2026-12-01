@@ -47,7 +47,7 @@ export default function NewsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="p-6 lg:p-10 max-w-6xl mx-auto">
+      <div className="mx-auto w-full min-w-0 max-w-6xl overflow-x-clip px-3 py-4 sm:px-6 sm:py-6 lg:px-10 lg:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div>
             <h1 className="font-display text-2xl font-bold text-white kz-glow-text tracking-wider">
