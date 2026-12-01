@@ -459,7 +459,7 @@ export default function KingZarryHistoryPage() {
   // ============================================================
 
   return (
-    <div className="relative w-full min-h-screen bg-[#03060a] text-cyan-100 font-sans overflow-x-hidden flex flex-col selection:bg-cyan-500 selection:text-black">
+    <div className="relative flex min-h-[100dvh] w-full min-w-0 max-w-full flex-col overflow-x-clip bg-[#03060a] font-sans text-cyan-100 selection:bg-cyan-500 selection:text-black">
 
       {/* Background Atmosphere */}
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#072438] via-[#020b14] to-[#010408] pointer-events-none" />
@@ -630,7 +630,7 @@ export default function KingZarryHistoryPage() {
       {/* MAIN */}
       {/* ====================================================== */}
 
-      <main className="relative z-20 flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+      <main className="relative z-20 mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col gap-6 overflow-x-clip px-3 py-4 sm:px-5 sm:py-5 md:px-6 md:py-6">
 
         {/* Title */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/10 pb-4">
