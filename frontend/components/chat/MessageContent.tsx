@@ -131,8 +131,8 @@ export default function MessageContent({ content, isUser = false }: Props) {
           flushParagraph(); flushList();
           const url = safeImageUrl(imageMatch?.[2] || generatedImageMatch?.[1] || bareImageMatch?.[1] || "");
           const alt = imageMatch?.[1] || "Generated image";
-          if (url) elements.push(<figure key={\`img-\${elements.length}\`} className="my-3 min-w-0 max-w-full"><img src={url} alt={alt} loading="lazy" className="block max-h-[70vh] max-w-full rounded-xl border border-white/10 object-contain" /><figcaption className="mt-1 text-xs text-slate-400">{alt} · <a href={url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">Open image</a></figcaption></figure>);
-          else elements.push(<p key={\`badimg-\${elements.length}\`} className="my-2 text-sm text-slate-400">Image URL could not be displayed securely.</p>);
+          if (url) elements.push(<figure key={`img-\${elements.length}`} className="my-3 min-w-0 max-w-full"><img src={url} alt={alt} loading="lazy" className="block max-h-[70vh] max-w-full rounded-xl border border-white/10 object-contain" /><figcaption className="mt-1 text-xs text-slate-400">{alt} · <a href={url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">Open image</a></figcaption></figure>);
+          else elements.push(<p key={`badimg-\${elements.length}`} className="my-2 text-sm text-slate-400">Image URL could not be displayed securely.</p>);
           return;
         }
         const heading = line.match(/^(#{1,3})\s+(.+)$/);
