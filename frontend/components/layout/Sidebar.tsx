@@ -42,7 +42,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <div className="lg:hidden sticky top-0 z-50 border-b border-cyan-500/10 bg-[#020914]/95 backdrop-blur-xl">
+      <div className="lg:hidden sticky top-0 z-50 w-full shrink-0 border-b border-cyan-500/10 bg-[#020914]/95 backdrop-blur-xl">
         <div className="flex items-center justify-between px-4 py-3">
           <Link href="/dashboard" className="flex items-center gap-2">
             <RobotHead size={36} />
