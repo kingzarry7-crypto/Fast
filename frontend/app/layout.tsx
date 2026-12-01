@@ -50,7 +50,7 @@ export default function RootLayout({
         <AppProviders>
           <div className="kz-bg-grid" />
           <div className="kz-bg-radial" />
-          <div className="relative z-10 flex min-h-screen min-h-0 w-full">
+          <div className="relative z-10 flex min-h-screen min-h-0 w-full flex-col lg:flex-row">
             <Sidebar />
             <main className="relative flex min-h-screen min-w-0 flex-1 flex-col overflow-x-clip overflow-y-auto">
               {children}
