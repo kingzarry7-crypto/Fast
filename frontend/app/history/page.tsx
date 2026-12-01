@@ -603,7 +603,7 @@ export default function KingZarryHistoryPage() {
       {mobileMenuOpen && (
         <div className="lg:hidden relative z-30 bg-[#040c16]/95 border-b border-cyan-500/30 p-4 backdrop-blur-xl">
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
 
             {navItems.map((item) => (
               <Link
@@ -1107,7 +1107,7 @@ export default function KingZarryHistoryPage() {
 
           <div className="lg:col-span-5">
 
-            <div className="sticky top-6 rounded-2xl border border-cyan-500/30 bg-[#020914]/90 p-5 backdrop-blur-md space-y-4 shadow-[0_0_25px_rgba(0,240,255,0.08)]">
+            <div className="min-w-0 rounded-2xl lg:sticky lg:top-6 border border-cyan-500/30 bg-[#020914]/90 p-5 backdrop-blur-md space-y-4 shadow-[0_0_25px_rgba(0,240,255,0.08)]">
 
               {selectedRecord ? (
                 <>
