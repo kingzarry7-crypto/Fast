@@ -78,7 +78,7 @@ export function ChatInput({
   };
 
   return (
-    <div className={`w-full max-w-4xl mx-auto px-4 ${className}`}>
+    <div className={`mx-auto w-full min-w-0 max-w-4xl px-1 sm:px-3 ${className}`}>
       {/* Holographic Input Shell */}
       <div className="kz-panel kz-bracket relative bg-black/70 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.15)] rounded-lg p-3 transition-all duration-300 focus-within:border-cyan-400 focus-within:shadow-[0_0_35px_rgba(6,182,212,0.3)]">
         {/* HUD Corner Accents */}
@@ -88,7 +88,7 @@ export function ChatInput({
         <div className="kz-hud-corner kz-hud-corner-br" aria-hidden="true" />
 
         {/* Main Input Field Area */}
-        <div className="flex items-end gap-2">
+        <div className="flex min-w-0 items-end gap-1.5 sm:gap-2">
           {/* Attachment / Vision Button */}
           {onAttach && (
             <button
@@ -114,7 +114,7 @@ export function ChatInput({
             placeholder={placeholder}
             disabled={disabled}
             rows={1}
-            className="flex-1 bg-transparent text-white placeholder-cyan-500/50 text-sm font-sans focus:outline-none resize-none max-h-40 py-2 px-1 leading-relaxed"
+            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm font-sans leading-relaxed text-white placeholder-cyan-500/50 focus:outline-none resize-none max-h-40"
           />
 
           {/* Voice Control Button */}
