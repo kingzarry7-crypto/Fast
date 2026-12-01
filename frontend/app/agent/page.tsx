@@ -114,9 +114,9 @@ export default function AgentPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen px-4 py-6 md:px-8 md:py-8 max-w-5xl mx-auto">
+      <div className="min-h-[100dvh] w-full min-w-0 max-w-5xl mx-auto overflow-x-clip px-3 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8">
         {!isVip ? (
-          <section className="mx-auto max-w-3xl space-y-6">
+          <section className="mx-auto w-full min-w-0 max-w-3xl space-y-6">
             <div className="rounded-2xl border border-cyan-500/25 bg-[#020914]/90 p-6 sm:p-8">
               <p className="font-mono-tech text-[10px] tracking-[0.35em] text-cyan-400/50 mb-3">
                 AGENT ACCESS · VIP REQUIRED

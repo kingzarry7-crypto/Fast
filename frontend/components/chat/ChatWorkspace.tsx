@@ -463,7 +463,7 @@ export default function ChatWorkspace({
         (fullScreen ? "h-[100dvh] max-h-[100dvh]" : "h-full min-h-0")
       }
     >
-      <div className="relative flex min-h-0 flex-1 overflow-hidden">
+      <div data-chat-workspace className="kz-chat-workspace relative flex min-h-0 min-w-0 w-full flex-1 overflow-hidden">
         {showSideHistory && historyOpen && (
           <button
             type="button"

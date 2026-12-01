@@ -25,11 +25,11 @@ export function PageContainer({
   else if (size === "xl") maxWidthClass = "max-w-7xl";
   else if (size === "full" || fullWidth) maxWidthClass = "max-w-full";
 
-  const paddingClass = padding ? "px-4 sm:px-6 md:px-8 py-6 md:py-8" : "";
+  const paddingClass = padding ? "px-3 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8" : "";
 
   return (
     <div
-      className={`relative min-h-[calc(100vh-4rem)] w-full flex flex-col bg-[#030712] text-slate-100 overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200 ${className}`}
+      className={`relative min-h-[calc(100dvh-4rem)] w-full min-w-0 max-w-full flex flex-col bg-[#030712] text-slate-100 overflow-x-clip selection:bg-cyan-500/30 selection:text-cyan-200 ${className}`}
     >
       {/* Cinematic Ambient Background Depth & Holographic Grid Atmosphere */}
       <div
@@ -51,7 +51,7 @@ export function PageContainer({
 
       {/* Main Content Viewport Frame */}
       <div
-        className={`relative z-10 w-full mx-auto flex flex-col flex-1 ${maxWidthClass} ${paddingClass} ${
+        className={`relative z-10 w-full min-w-0 max-w-full mx-auto flex flex-col flex-1 ${maxWidthClass} ${paddingClass} ${
           centered ? "items-center text-center" : ""
         }`}
       >
