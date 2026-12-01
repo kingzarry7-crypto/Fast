@@ -629,3 +629,96 @@ button { touch-action: manipulation; }
 .kz-orbit-stage { width: 100%; }
 .kz-orbit-card { max-width: calc(100vw - 24px); }
 main, section, article, aside { min-width: 0; }
+
+
+/* Responsive command-centre header and dashboard controls. */
+@media (max-width: 640px) {
+  .kz-command-shell > header > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+  }
+  .kz-command-shell > header > div > a:first-child {
+    margin-right: auto;
+  }
+  .kz-command-shell > header > div > .ml-auto {
+    margin-left: 0;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .kz-command-shell > header > div > .ml-auto a,
+  .kz-command-shell > header > div > .ml-auto button {
+    min-height: 40px;
+  }
+  .kz-command-shell > main {
+    min-height: 0;
+  }
+  .kz-command-shell .kz-chat-workspace,
+  .kz-command-shell [data-chat-workspace] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kz-venture-top {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .kz-orbit-stage {
+    max-width: 100vw;
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .kz-command-shell > header > div {
+    flex-wrap: wrap;
+  }
+  .kz-command-shell > header > div > .ml-auto {
+    margin-left: auto;
+  }
+  .kz-venture-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kz-venture-right {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .kz-command-shell {
+    margin-inline: auto;
+  }
+  .kz-venture-layout {
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 380px) {
+  .kz-command-shell > header > div {
+    gap: 6px;
+  }
+  .kz-command-shell > header > div > button,
+  .kz-command-shell > header > div > div > button {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+  .kz-orbit-card {
+    width: min(128px, 42vw);
+  }
+  .kz-module-copy small,
+  .kz-module-copy em {
+    overflow-wrap: anywhere;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .kz-command-shell { min-height: 100dvh; }
+  .kz-command-shell > header > div { padding-block: 6px; }
+  .kz-orbit-stage { min-height: 420px; height: 420px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
