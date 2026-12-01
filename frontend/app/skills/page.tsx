@@ -89,8 +89,8 @@ export default function SkillsPage() {
 
   return (
     <ProtectedRoute>
-      <main className="min-h-[100dvh] bg-[#05080f] px-4 py-6 text-slate-100 sm:px-8 sm:py-10">
-        <div className="mx-auto max-w-6xl">
+      <main className="min-h-[100dvh] w-full min-w-0 max-w-full overflow-x-clip bg-[#05080f] px-3 py-4 text-slate-100 sm:px-6 sm:py-6 lg:px-8 lg:py-10">
+        <div className="mx-auto w-full min-w-0 max-w-6xl">
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div>
               <Link href="/dashboard" className="text-xs text-cyan-300 hover:text-cyan-100">← Back to dashboard</Link>
