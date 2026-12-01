@@ -59,7 +59,7 @@ export function ChatWindow({
 
   return (
     <div
-      className={`kz-panel kz-bracket relative flex flex-col h-full w-full max-w-5xl mx-auto bg-black/60 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_35px_rgba(6,182,212,0.15)] rounded-lg overflow-hidden ${className}`}
+      className={`kz-panel kz-bracket relative flex min-h-0 min-w-0 flex-col h-full w-full max-w-5xl mx-auto bg-black/60 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_35px_rgba(6,182,212,0.15)] rounded-lg overflow-hidden ${className}`}
     >
       {/* HUD Corner Accents */}
       <div className="kz-hud-corner kz-hud-corner-tl" aria-hidden="true" />
@@ -68,7 +68,7 @@ export function ChatWindow({
       <div className="kz-hud-corner kz-hud-corner-br" aria-hidden="true" />
 
       {/* Chat Window Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-cyan-500/20 bg-black/80 z-10">
+      <div className="z-10 flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 bg-black/80 px-3 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center gap-3">
           <div className="relative flex items-center justify-center w-3 h-3">
             <span className="absolute w-3 h-3 rounded-full bg-cyan-400 animate-ping opacity-75" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function ChatWindow({
       </div>
 
       {/* Bottom Command Input Console Area */}
-      <div className="p-4 border-t border-cyan-500/20 bg-black/90">
+      <div className="border-t border-cyan-500/20 bg-black/90 p-2 sm:p-4">
         <ChatInput
           value={inputValue}
           onChange={onInputChange}
