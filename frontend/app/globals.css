@@ -722,3 +722,47 @@ main, section, article, aside { min-width: 0; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Shared responsive containment for every workspace and module. */
+:where([data-kz-page], .kz-page-shell, .kz-chat-workspace) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+:where(.kz-page-shell, [data-kz-page]) :where(.grid, .flex) {
+  min-width: 0;
+}
+:where(.kz-page-shell, [data-kz-page]) :where(input, select, textarea, button) {
+  max-width: 100%;
+}
+:where(.kz-page-shell, [data-kz-page]) :where(pre, .overflow-x-auto) {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+:where(.kz-chat-workspace) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  :where(.kz-page-shell, [data-kz-page]) {
+    padding-inline: max(12px, env(safe-area-inset-left));
+  }
+  :where(.kz-page-shell, [data-kz-page]) :where(h1) {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    line-height: 1.2;
+  }
+  :where(.kz-page-shell, [data-kz-page]) :where(.tracking-\\[0\\.4em\\], .tracking-\\[0\\.35em\\]) {
+    letter-spacing: .16em;
+  }
+  .kz-chat-workspace :where(aside) {
+    max-width: min(84vw, 18rem);
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  :where(.kz-page-shell, [data-kz-page]) {
+    padding-inline: clamp(16px, 3vw, 28px);
+  }
+}
