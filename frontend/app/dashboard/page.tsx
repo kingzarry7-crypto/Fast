@@ -81,8 +81,8 @@ export default function DashboardPage() {
           <div className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
         </div>
 
-        <header className="relative z-30 shrink-0 border-b border-white/[0.07] bg-[#05080f]/95 backdrop-blur-xl">
-          <div className="flex w-full items-center gap-3 px-3 py-2.5 sm:px-5">
+        <header className="relative z-30 w-full min-w-0 shrink-0 border-b border-white/[0.07] bg-[#05080f]/95 backdrop-blur-xl">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2 px-3 py-2.5 sm:flex-nowrap sm:gap-3 sm:px-5">
             <Link href="/dashboard" aria-label="King Zarry AI home" className="flex shrink-0 items-center gap-2.5">
               <RobotHead size={34} />
               <span className="hidden sm:block">
@@ -104,7 +104,7 @@ export default function DashboardPage() {
               </button>
               {chatsOpen && <>
                 <button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close history" onClick={() => setChatsOpen(false)} />
-                <div className="absolute left-0 top-full z-50 mt-2 w-[min(86vw,320px)] max-h-[65vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1019] p-2 shadow-2xl">
+                <div className="absolute left-0 top-full z-50 mt-2 w-[min(calc(100vw-24px),360px)] max-w-[calc(100vw-24px)] max-h-[min(65dvh,560px)] overflow-x-hidden overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1019] p-2 shadow-2xl">
                   <div className="px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">Recent conversations</div>
                   {!conversations.length && <p className="px-3 py-6 text-center text-xs text-zinc-500">Your chats will appear here.</p>}
                   {conversations.slice(0, 30).map(c => <button key={c.id} type="button" onClick={() => openChat(c.id)}
@@ -163,7 +163,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        <main className="relative z-10 min-h-0 flex-1 overflow-hidden">
+        <main className="relative z-10 min-h-0 min-w-0 w-full flex-1 overflow-hidden">
           <div className="absolute inset-0">
             <ChatWorkspace fullScreen={false} embedMode conversationId={conversationId} onConversationChange={setConversationId} onConversationsRefresh={setConversations} />
           </div>
