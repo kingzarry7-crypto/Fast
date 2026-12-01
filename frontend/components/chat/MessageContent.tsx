@@ -125,11 +125,14 @@ export default function MessageContent({ content, isUser = false }: Props) {
       const flushList = () => { if (list.length) { elements.push(<ul key={`ul-${elements.length}`} className="my-2 list-disc space-y-1 pl-6">{list.map((item, i) => <li key={i}><InlineText text={item} /></li>)}</ul>); list = []; } };
       lines.forEach((line) => {
         const imageMatch = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)\s*$/);
-        if (imageMatch) {
+        const generatedImageMatch = line.match(/^\s*\[image generated\]\s*(https:\/\/\S+\.(?:png|jpe?g|webp|gif)(?:\?\S*)?)\s*$/i);
+        const bareImageMatch = line.match(/^\s*(https:\/\/\S+\.(?:png|jpe?g|webp|gif)(?:\?\S*)?)\s*$/i);
+        if (imageMatch || generatedImageMatch || bareImageMatch) {
           flushParagraph(); flushList();
-          const url = safeImageUrl(imageMatch[2]);
-          if (url) elements.push(<figure key={`img-${elements.length}`} className="my-3"><img src={url} alt={imageMatch[1] || "Generated image"} loading="lazy" className="max-h-[70vh] max-w-full rounded-xl border border-white/10 object-contain" /><figcaption className="mt-1 text-xs text-slate-400">{imageMatch[1] || "Generated image"} · <a href={url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">Open image</a></figcaption></figure>);
-          else elements.push(<p key={`badimg-${elements.length}`} className="my-2 text-sm text-slate-400">Image URL could not be displayed securely.</p>);
+          const url = safeImageUrl(imageMatch?.[2] || generatedImageMatch?.[1] || bareImageMatch?.[1] || "");
+          const alt = imageMatch?.[1] || "Generated image";
+          if (url) elements.push(<figure key={\`img-\${elements.length}\`} className="my-3 min-w-0 max-w-full"><img src={url} alt={alt} loading="lazy" className="block max-h-[70vh] max-w-full rounded-xl border border-white/10 object-contain" /><figcaption className="mt-1 text-xs text-slate-400">{alt} · <a href={url} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">Open image</a></figcaption></figure>);
+          else elements.push(<p key={\`badimg-\${elements.length}\`} className="my-2 text-sm text-slate-400">Image URL could not be displayed securely.</p>);
           return;
         }
         const heading = line.match(/^(#{1,3})\s+(.+)$/);
