@@ -274,8 +274,8 @@ export default function SettingsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-full p-4 sm:p-6 lg:p-10">
-        <div className="mx-auto max-w-6xl space-y-6">
+      <div className="min-h-full w-full min-w-0 max-w-full overflow-x-clip px-3 py-4 sm:px-6 sm:py-6 lg:px-10 lg:py-10">
+        <div className="mx-auto w-full min-w-0 max-w-6xl space-y-6">
           <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono-tech text-[10px] tracking-[0.35em] text-cyan-400/45">
